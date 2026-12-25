@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0d0b">
-<title>Big Megoo Gamer Zone 01003810764 PS4 Pro</title>
-
+<title><title>Big Megoo Gamer Zone 01003810764 PS4 Pro</title>
+</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0d0b;--panel:#111613;--panel2:#151c17;--line:#263129;--text:#f1f5ee;--muted:#879188;--soft:#59645b;--lime:#c8f079;--gold:#e4c96f;--mono:"Courier New",Courier,monospace;--sans:"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}html,body{min-height:100%;margin:0;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -47,7 +47,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     <span class="brand-mark" aria-hidden="true"><span>Big Megoo </span></span>
     <span class="brand-title">Big Megoo <b>Gamer Zone</b></span>
   </a>
-  <div class="top-meta"><i class="live-dot" aria-hidden="true"></i><span> Big Megoo Gamer Zone 01003810764 PS4 HOST</span><span>·</span><span>10.01 — 14.04</span></div>
+  <div class="top-meta"><i class="live-dot" aria-hidden="true"></i><span> Big Megoo Gamer Zone 01003810764 PS4 HOST</span><span>·</span><span>10.01 — 14.05</span></div>
 </header>
 <main class="shell">
   <section class="hero" aria-labelledby="page-title">
@@ -97,7 +97,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         <p class="model-note" id="model-note">Seleziona Fat, Slim o Pro. Su PS4 Pro 14.04 GoldHEN e HEN usano il percorso DMEM.</p>
       </div>
       <div id="pro-dmem-card" hidden>
-        <p class="pro-dmem-kicker">Avvio PS4 Pro 14.04 · GoldHEN / HEN</p>
+        <p class="pro-dmem-kicker"> PS4 Pro 14.04 · GoldHEN / HEN</p>
         <p class="pro-dmem-copy">Il percorso DMEM può liberare fino a 12 blocchi da 64 KiB che potrebbero appartenere a un altro processo; video o browser possono interrompersi e potrebbe servire un riavvio. Avvia dopo un riavvio completo, senza giochi o app aperti. Il controllo della mappa e la pulizia restano automatici.</p>
       </div>
       <p id="selection-note" class="selection-note dim" aria-live="polite">Il loader verifica la versione installata sulla console.</p>
@@ -147,8 +147,8 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
          10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
          12.50-12.52  poops      (js/chain_poops.js)
          13.00-13.52  this page  (js/jb.js)
-         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN B19 / hen_1404.bin)
-         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN B19 / hen_1404.bin)
+         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN 19.3)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN 19.3)
        13.00 is not poops here: its row has the full kernel table and is
        proven through the aio chain this page already runs.
        12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
@@ -156,7 +156,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     var SUPPORTED = {
         1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
         1250: 1, 1252: 1,
-        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1, 1405: 1,
     };
 
     var key = null, fwnum = null;
@@ -171,7 +171,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     var forced = params.get("force") === "1";
     var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
     var fwSelect = $("fw-select");
-    var firmwareOptions = ["10.01", "11.00", "11.50", "11.52", "12.00", "12.02", "12.50", "12.52", "13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04"];
+    var firmwareOptions = ["10.01", "11.00", "11.50", "11.52", "12.00", "12.02", "12.50", "12.52", "13.00", "13.02", "13.04", "13.50", "13.52", "14.00", "14.02", "14.04", "14.05"];
     var savedFirmware = null;
     try { savedFirmware = localStorage.getItem("b33-goldhen-firmware"); } catch (e) {}
     if (key && firmwareOptions.indexOf(key) !== -1) fwSelect.value = key;
@@ -240,9 +240,9 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         var buttons = $("btn-container").querySelectorAll("button");
         for (var i = 0; i < buttons.length; i++) buttons[i].disabled = mismatch || modelMissing;
         if (buttons.length && (buttons[0].textContent.indexOf("GoldHEN") === 0
-            || buttons[0].textContent === "AVVIA GOLDHEN")) {
+            || buttons[0].textContent.indexOf("AVVIA GOLDHEN") === 0)) {
             buttons[0].textContent = key === "14.04" && selectedModel === "pro"
-              ? "AVVIA GOLDHEN" : "GoldHEN";
+              ? "AVVIA GOLDHEN 19.3" : "GoldHEN 19.3";
         }
         updateProDmemNotice();
         if (mismatch) setState("Firmware selezionato diverso", "warn");
@@ -257,6 +257,12 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     updateFirmwareChoice();
 
     function go(payload) {
+        if (key === "14.05" && fwSelect.value === "14.05") {
+            /* 14.05: run the hosted GoldHEN exploit directly. */
+            location.href = "./1405/index.html?v=128";
+            return;
+        }
+        payload = "goldhen";
         setState("Avvio del loader...", "warn");
         try { localStorage.removeItem("b33-goldhen-launch-status"); } catch (e) {}
         var options = new URLSearchParams(location.search || location.hash.slice(1));
@@ -266,7 +272,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
           ? selectedModel : "";
         if (modelForLaunch) options.set("model", modelForLaunch);
         else options.delete("model");
-        var proDmemAuto = (payload === "goldhen" || payload === "hen") && key === "14.04"
+        var proDmemAuto = key === "14.04"
           && supported && fwSelect.value === "14.04" && modelForLaunch === "pro";
         if (proDmemAuto) {
             options.set("pro_dmem_manual", "1");
@@ -304,24 +310,18 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             setState("Ready", "ok");
             var proDmemPro = key === "14.04" && selectedModel === "pro";
             ptitle.textContent = proDmemPro
-              ? "Scegli payload · DMEM Pro"
-              : "Scegli payload (premi X)";
+              ? "Avvia GoldHEN · DMEM Pro"
+              : "Avvia GoldHEN 19.3 (premi X)";
 
             /* ── GoldHEN (default, always focused first) ── */
             var btnGH = document.createElement("button");
             btnGH.className = "btn";
-            btnGH.textContent = proDmemPro ? "AVVIA GOLDHEN" : "GoldHEN";
+            btnGH.textContent = proDmemPro ? "AVVIA GOLDHEN 19.3" : "GoldHEN 19.3";
             btnGH.setAttribute("tabindex", "1");
+            btnGH.setAttribute("data-payload", "goldhen");
             btnGH.onclick = function () { go("goldhen"); };
 
-            /* ── HEN (only reachable by navigating right / sliding pad) ── */
             container.appendChild(btnGH);
-            var btnHen = document.createElement("button");
-            btnHen.className = "btn ghost";
-            btnHen.textContent = proDmemPro ? "AVVIA HEN" : "HEN";
-            btnHen.setAttribute("tabindex", "2");
-            btnHen.onclick = function () { go("hen"); };
-            container.appendChild(btnHen);
             updateFirmwareChoice();
 
             /*
@@ -335,26 +335,6 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             var note = $("note");
             if (note) { note.textContent = ""; }
 
-            /*
-             * Keyboard trap: arrow-key / D-pad navigation between payloads.
-             */
-            function handleNav(e) {
-                var focused = document.activeElement;
-                if (!btnHen) return;
-                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-                    e.preventDefault();
-                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
-                    else if (focused === btnHen) { btnGH.focus(); }
-                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-                    e.preventDefault();
-                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
-                }
-            }
-
-            if (btnHen) {
-                btnGH.addEventListener("keydown", handleNav);
-                btnHen.addEventListener("keydown", handleNav);
-            }
         }
     }
 
@@ -377,7 +357,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     }
 
     var ac = window.applicationCache;
-    var cacheRevision = "61";
+    var cacheRevision = "128";
     var cacheWasSaved = false;
     try { cacheWasSaved = localStorage.getItem("b33-cache-revision") === cacheRevision; } catch (e) {}
 

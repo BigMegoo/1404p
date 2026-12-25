@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0d0b">
-<title>Big Megoo Gamer Zone 01003810764 ps4 1404PS4 Host</title>
-
+<title>Big Megoo Gamer Zone 01003810764 PS4 Pro</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0d0b;--panel:#111613;--panel2:#151c17;--line:#263129;--text:#f1f5ee;--muted:#879188;--soft:#59645b;--lime:#c8f079;--gold:#e4c96f;--mono:"Courier New",Courier,monospace;--sans:"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}html,body{min-height:100%;margin:0;background:var(--bg);color:var(--text);font:14px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
@@ -77,6 +76,19 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
         </div>
         <div class="selected-value"><span class="field-label">SCELTO</span><span class="val" id="v-selected">—</span></div>
       </div>
+      <div class="model-row" id="model-row">
+        <span class="field-label">MODELLO PS4</span>
+        <div class="model-choices" id="model-choices" role="group" aria-label="Seleziona il modello PS4">
+          <button class="model-choice" type="button" data-model="fat" aria-pressed="false">Fat</button>
+          <button class="model-choice" type="button" data-model="slim" aria-pressed="false">Slim</button>
+          <button class="model-choice" type="button" data-model="pro" aria-pressed="false">Pro</button>
+        </div>
+        <p class="model-note" id="model-note">Seleziona Fat, Slim o Pro. Su PS4 Pro 14.04 GoldHEN e HEN usano il percorso DMEM.</p>
+      </div>
+      <div id="pro-dmem-card" hidden>
+        <p class="pro-dmem-kicker"> PS4 Pro 14.04 · GoldHEN / HEN</p>
+        <p class="pro-dmem-copy">Il percorso DMEM può liberare fino a 12 blocchi da 64 KiB che potrebbero appartenere a un altro processo; video o browser possono interrompersi e potrebbe servire un riavvio. Avvia dopo un riavvio completo, senza giochi o app aperti. Il controllo della mappa e la pulizia restano automatici.</p>
+      </div>
       <p id="selection-note" class="selection-note dim" aria-live="polite">Il loader verifica la versione installata sulla console.</p>
 
       <div id="picker" aria-live="polite">
@@ -93,7 +105,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     <article class="info-item"><span class="info-num">03</span><span class="info-icon" aria-hidden="true">▱</span><div><h3>Cache offline</h3><p>Stato e aggiornamenti della cache sono mostrati qui.</p></div></article>
   </section>
 
-  <s
+
 
   <aside class="notice">
     <span class="notice-icon" aria-hidden="true">i</span>
@@ -124,8 +136,8 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
          10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
          12.50-12.52  poops      (js/chain_poops.js)
          13.00-13.52  this page  (js/jb.js)
-         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN B19 / hen_1404.bin)
-         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN B19 / hen_1404.bin)
+         14.00-14.02  afterglow  (js/afterglow.js, shared GoldHEN 19.3)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, shared GoldHEN 19.3)
        13.00 is not poops here: its row has the full kernel table and is
        proven through the aio chain this page already runs.
        12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
@@ -182,6 +194,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     updateFirmwareChoice();
 
     function go(payload) {
+        payload = "goldhen";
         setState("Avvio del loader...", "warn");
         var options = new URLSearchParams(location.search || location.hash.slice(1));
         if (payload) options.set("payload", payload);
@@ -209,24 +222,17 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             btn.focus();
         } else {
             setState("Ready", "ok");
-            ptitle.textContent = "Scegli payload (premi X)";
+            ptitle.textContent = "Avvia GoldHEN 19.3 (premi X)";
 
             /* ── GoldHEN (default, always focused first) ── */
             var btnGH = document.createElement("button");
             btnGH.className = "btn";
-            btnGH.textContent = "GoldHEN";
+            btnGH.textContent = "GoldHEN 19.3";
             btnGH.setAttribute("tabindex", "1");
+            btnGH.setAttribute("data-payload", "goldhen");
             btnGH.onclick = function () { go("goldhen"); };
 
-            /* ── HEN (only reachable by navigating right / sliding pad) ── */
-            var btnHen = document.createElement("button");
-            btnHen.className = "btn ghost";
-            btnHen.textContent = "HEN";
-            btnHen.setAttribute("tabindex", "2");
-            btnHen.onclick = function () { go("hen"); };
-
             container.appendChild(btnGH);
-            container.appendChild(btnHen);
             updateFirmwareChoice();
 
             /*
@@ -238,23 +244,6 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
             var note = $("note");
             if (note) { note.textContent = ""; }
 
-            /*
-             * Keyboard trap: arrow-key / D-pad navigation between
-             * the two buttons so the PS4 controller works correctly.
-             */
-            function handleNav(e) {
-                var focused = document.activeElement;
-                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-                    e.preventDefault();
-                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
-                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-                    e.preventDefault();
-                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
-                }
-            }
-
-            btnGH.addEventListener("keydown", handleNav);
-            btnHen.addEventListener("keydown", handleNav);
         }
     }
 
@@ -277,7 +266,7 @@ h1{margin:0;font-size:clamp(48px,6.6vw,82px);line-height:.96;letter-spacing:-.06
     }
 
     var ac = window.applicationCache;
-    var cacheRevision = "61";
+    var cacheRevision = "68";
     var cacheWasSaved = false;
     try { cacheWasSaved = localStorage.getItem("b33-cache-revision") === cacheRevision; } catch (e) {}
 
